@@ -1,0 +1,22 @@
+@import "./stitch-design.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: var(--color-outline-variant);
+  }
+}
+
+/* Driver car PNGs must stay bright white — never pick up dark-theme soot or filters. */
+@layer components {
+  .map-driver-car-icon {
+    color-scheme: only light;
+    filter: none !important;
+    -webkit-filter: none !important;
+    mix-blend-mode: normal;
+    isolation: isolate;
+  }
+}

@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+supabase/.env
+
+# Build outputs
+dist/
+build/
+.expo/
+web-build/
+
+# Expo
+*.jks
+*.apk
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Metro
+.metro-health-check*
+.metro-cache/
+
+# TypeScript
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+
+# Vercel
+.vercel
+
+# Supabase
+supabase/.branches
+supabase/.temp
+.deploy/
+
+# Android prebuild output (contains hardcoded API keys)
+apps/rider/android/
+apps/driver/android/
+
+# Local artifacts
+*.tgz
+jks-js-*.tgz

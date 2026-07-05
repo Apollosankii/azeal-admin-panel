@@ -1,0 +1,25 @@
+{
+  "name": "azeal-admin-panel",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "pnpm --filter @ride-hailing/admin dev",
+    "build": "pnpm --filter @ride-hailing/admin build",
+    "preview": "pnpm --filter @ride-hailing/admin preview",
+    "typecheck": "pnpm --filter @ride-hailing/admin typecheck",
+    "lint": "pnpm --filter @ride-hailing/admin lint",
+    "test": "pnpm --filter @ride-hailing/admin test",
+    "deploy:admin": "pnpm build && npx -y firebase-tools@latest deploy --only hosting"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.62.0",
+    "@typescript-eslint/parser": "^8.62.0",
+    "eslint": "^10.6.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.7.3"
+  }
+}

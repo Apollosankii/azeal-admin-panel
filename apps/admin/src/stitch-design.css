@@ -1,0 +1,719 @@
+/* =============================================================================
+ * Stitch Design System — Clay Neomorphism UI (Tailwind v3 compatible)
+ * =============================================================================
+ * Design tokens as CSS variables + clay neumorphism component classes.
+ * Import after @tailwind directives in your main CSS file.
+ * ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   THEME TOKENS
+   Material 3-inspired color system with clay-neumorphic shadows & typography.
+   ----------------------------------------------------------------------------- */
+:root {
+  /* ─── Primary (indigo) ─── */
+  --color-primary: #4648d4;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #6063ee;
+  --color-on-primary-container: #fffbff;
+  --color-primary-fixed: #e1e0ff;
+
+  /* ─── Secondary (purple) ─── */
+  --color-secondary: #6b38d4;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #8455ef;
+  --color-on-secondary-container: #fffbff;
+  --color-secondary-fixed: #e9ddff;
+
+  /* ─── Tertiary (slate) ─── */
+  --color-tertiary: #545c70;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #6d7489;
+  --color-on-tertiary-container: #fefcff;
+  --color-tertiary-fixed: #dbe2fa;
+
+  /* ─── Error ─── */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* ─── Surface / Background ─── */
+  --color-background: #f7f9fb;
+  --color-on-background: #191c1e;
+  --color-surface: #f7f9fb;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #464554;
+
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container: #eceef0;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+
+  /* ─── Outline ─── */
+  --color-outline: #767586;
+  --color-outline-variant: #c7c4d7;
+
+  /* ─── Inverse ─── */
+  --color-inverse-surface: #2d3133;
+  --color-inverse-on-surface: #eff1f3;
+  --color-inverse-primary: #c0c1ff;
+
+  /* ─── Spacing scale ─── */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-gutter: 24px;
+
+  /* ─── Radii ─── */
+  --radius-form-card: 40px;
+  --radius-card: 32px;
+  --radius-button: 16px;
+
+  /* ─── Typography ─── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* -----------------------------------------------------------------------------
+   DARK THEME TOKENS
+   Override CSS variables when .dark class is present.
+   Applied automatically by ThemeProvider.
+   ----------------------------------------------------------------------------- */
+.dark {
+  --color-primary: #9b9cfb;
+  --color-on-primary: #1c1b4a;
+  --color-primary-container: #3f41bf;
+  --color-on-primary-container: #e1e0ff;
+  --color-primary-fixed: #c0c1ff;
+  --color-secondary-fixed: #ceb5ff;
+
+  --color-secondary: #b794f6;
+  --color-on-secondary: #300d72;
+  --color-secondary-container: #5516be;
+  --color-on-secondary-container: #e9ddff;
+
+  --color-tertiary: #b7c2db;
+  --color-on-tertiary: #212a3d;
+  --color-tertiary-container: #3f4759;
+  --color-on-tertiary-container: #dbe2fa;
+  --color-tertiary-fixed: #b7c2db;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  --color-background: #121416;
+  --color-on-background: #e2e2e6;
+  --color-surface: #121416;
+  --color-on-surface: #e2e2e6;
+  --color-on-surface-variant: #c7c4d7;
+
+  --color-surface-container-lowest: #0a0c0e;
+  --color-surface-container-low: #181a1c;
+  --color-surface-container: #1c1e20;
+  --color-surface-container-high: #26282b;
+  --color-surface-container-highest: #313336;
+
+  --color-outline: #9090a2;
+  --color-outline-variant: #464554;
+
+  --color-inverse-surface: #e2e2e6;
+  --color-inverse-on-surface: #191c1e;
+  --color-inverse-primary: #4648d4;
+}
+
+/* -----------------------------------------------------------------------------
+   BASE STYLES
+   ----------------------------------------------------------------------------- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+}
+
+/* -----------------------------------------------------------------------------
+   COMPONENT STYLES — Clay Neomorphism
+   ----------------------------------------------------------------------------- */
+
+/* ─── Deep clay background (subtle gradient + paper texture) ─── */
+.deep-clay-bg {
+  background-color: #f7f9fb;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(70, 72, 212, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(107, 56, 212, 0.05) 0px, transparent 50%),
+    url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  background-attachment: fixed;
+}
+
+.dark .deep-clay-bg {
+  background-color: #121416;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(155, 156, 251, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(183, 148, 246, 0.06) 0px, transparent 50%);
+}
+
+/* ─── Mesh gradient ─── */
+.mesh-gradient {
+  background-color: #4648d4;
+  background-image:
+    radial-gradient(at 10% 10%, hsla(253, 80%, 60%, 0.4) 0, transparent 50%),
+    radial-gradient(at 90% 10%, hsla(225, 80%, 40%, 0.4) 0, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(339, 80%, 50%, 0.3) 0, transparent 60%),
+    radial-gradient(at 10% 90%, hsla(253, 80%, 60%, 0.4) 0, transparent 50%),
+    radial-gradient(at 90% 90%, hsla(225, 80%, 40%, 0.4) 0, transparent 50%);
+}
+
+/* ─── Login hero: 3D clay map + brand purple wash ─── */
+.login-hero-panel {
+  background-color: var(--color-primary);
+  background-image:
+    linear-gradient(
+      160deg,
+      rgba(70, 72, 212, 0.88) 0%,
+      rgba(107, 56, 212, 0.72) 42%,
+      rgba(70, 72, 212, 0.9) 100%
+    ),
+    radial-gradient(at 18% 12%, rgba(200, 164, 39, 0.12) 0, transparent 38%),
+    radial-gradient(at 82% 78%, rgba(132, 85, 239, 0.35) 0, transparent 48%),
+    url("/login-clay-map.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ─── Login form panel: soft purple ambient field ─── */
+.login-form-panel {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 45%, rgba(107, 56, 212, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(70, 72, 212, 0.1) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(132, 85, 239, 0.08) 0%, transparent 60%);
+}
+
+.dark .login-form-panel {
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 45%, rgba(183, 148, 246, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(155, 156, 251, 0.12) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(107, 56, 212, 0.1) 0%, transparent 60%);
+}
+
+/* ─── Login sheet: purple margin glow ─── */
+.login-sheet-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.login-sheet-glow::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  border-radius: calc(var(--radius-card, 32px) + 28px);
+  background:
+    radial-gradient(ellipse at center, rgba(107, 56, 212, 0.42) 0%, rgba(70, 72, 212, 0.22) 42%, transparent 72%);
+  filter: blur(22px);
+  opacity: 0.95;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.login-sheet-glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--radius-card, 32px) + 2px);
+  background: linear-gradient(
+    145deg,
+    rgba(132, 85, 239, 0.55) 0%,
+    rgba(70, 72, 212, 0.28) 35%,
+    rgba(107, 56, 212, 0.45) 65%,
+    rgba(132, 85, 239, 0.5) 100%
+  );
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.login-sheet-glow > .login-sheet-card {
+  position: relative;
+  z-index: 1;
+  border-color: rgba(107, 56, 212, 0.28) !important;
+  box-shadow:
+    0 0 0 1px rgba(107, 56, 212, 0.14),
+    0 0 28px rgba(107, 56, 212, 0.28),
+    0 0 56px rgba(70, 72, 212, 0.2),
+    0 0 96px rgba(132, 85, 239, 0.14),
+    0 24px 48px rgba(107, 56, 212, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+.dark .login-sheet-glow::before {
+  background:
+    radial-gradient(ellipse at center, rgba(183, 148, 246, 0.38) 0%, rgba(107, 56, 212, 0.2) 45%, transparent 74%);
+  opacity: 0.85;
+}
+
+.dark .login-sheet-glow::after {
+  background: linear-gradient(
+    145deg,
+    rgba(183, 148, 246, 0.45) 0%,
+    rgba(99, 102, 241, 0.22) 40%,
+    rgba(107, 56, 212, 0.38) 100%
+  );
+  opacity: 0.42;
+}
+
+.dark .login-sheet-glow > .login-sheet-card {
+  border-color: rgba(183, 148, 246, 0.32) !important;
+  box-shadow:
+    0 0 0 1px rgba(155, 156, 251, 0.18),
+    0 0 32px rgba(107, 56, 212, 0.35),
+    0 0 64px rgba(70, 72, 212, 0.22),
+    0 0 100px rgba(183, 148, 246, 0.12),
+    0 28px 56px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ─── Clay card (elevated, rounded, white/glass) ─── */
+.clay-card {
+  background: #ffffff;
+  border-radius: var(--radius-card, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 20px 40px rgba(107, 56, 212, 0.1),
+    inset 0 4px 6px rgba(255, 255, 255, 1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .clay-card {
+  background: #1c1e20;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Flat clay card ─── */
+.clay-card-flat {
+  background: #ffffff;
+  border-radius: var(--radius-card, 32px);
+  border: 1px solid #e0e7ff;
+}
+
+.dark .clay-card-flat {
+  background: #1c1e20;
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+/* ─── Interactive clay card ─── */
+.clay-card-interactive {
+  cursor: default;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html:not(.dark) .clay-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 30px 60px rgba(107, 56, 212, 0.15),
+    inset 0 2px 4px rgba(255, 255, 255, 0.85);
+}
+
+.dark .clay-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.22);
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(99, 102, 241, 0.1);
+}
+
+.dark .clay-card-inflated.clay-card-interactive:hover {
+  background: #1f2124;
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(99, 102, 241, 0.14),
+    12px 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ─── Clay well (recessed/inset area) ─── */
+.clay-well {
+  background: #f2f4f6;
+  border-radius: var(--radius-card, 32px);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  box-shadow:
+    inset 4px 4px 12px rgba(0, 0, 0, 0.05),
+    inset -4px -4px 12px rgba(255, 255, 255, 0.8);
+}
+
+.dark .clay-well {
+  background: #181a1c;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow:
+    inset 4px 4px 12px rgba(0, 0, 0, 0.3),
+    inset -4px -4px 12px rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Clay button ─── */
+.clay-button {
+  background: #ffffff;
+  border-radius: var(--radius-button, 16px);
+  box-shadow:
+    4px 4px 10px rgba(107, 56, 212, 0.12),
+    -4px -4px 10px rgba(255, 255, 255, 0.9),
+    inset 0 2px 4px rgba(255, 255, 255, 1);
+  transition: all 0.2s ease;
+}
+.clay-button:active {
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+  transform: scale(0.98);
+}
+
+.dark .clay-button {
+  background: #26282b;
+  box-shadow:
+    4px 4px 10px rgba(0, 0, 0, 0.3),
+    -4px -4px 10px rgba(255, 255, 255, 0.03),
+    inset 0 2px 4px rgba(255, 255, 255, 0.02);
+}
+.dark .clay-button:active {
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+}
+
+/* ─── Clay input (recessed) ─── */
+.clay-input,
+.recessed-input {
+  background: #f2f4f6;
+  border: none;
+  border-radius: var(--radius-button, 16px);
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.06),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+}
+.clay-input:focus,
+.recessed-input:focus {
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.06),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.8),
+    0 0 0 2px rgba(70, 72, 212, 0.15);
+  outline: none;
+}
+
+.dark .clay-input,
+.dark .recessed-input {
+  background: #181a1c;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.04);
+}
+.dark .clay-input:focus,
+.dark .recessed-input:focus {
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.04),
+    0 0 0 2px rgba(155, 156, 251, 0.15);
+}
+
+/* ─── Deep clay card ─── */
+.deep-clay-card {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-card, 32px);
+  box-shadow:
+    20px 20px 60px #bebebe,
+    -20px -20px 60px #ffffff,
+    inset 10px 10px 20px rgba(255, 255, 255, 0.9),
+    inset -10px -10px 20px rgba(165, 180, 252, 0.05);
+}
+
+.dark .deep-clay-card {
+  background: #1c1e20;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    20px 20px 60px rgba(0, 0, 0, 0.4),
+    -20px -20px 60px rgba(255, 255, 255, 0.02),
+    inset 10px 10px 20px rgba(255, 255, 255, 0.02),
+    inset -10px -10px 20px rgba(99, 102, 241, 0.03);
+}
+
+/* ─── Extruded clay (primary button / call-to-action) ─── */
+.extruded-clay {
+  background: linear-gradient(145deg, #4b4de3, #3f41bf);
+  border-radius: var(--radius-button, 16px);
+  box-shadow:
+    8px 8px 16px #d1d9e6,
+    -8px -8px 16px #ffffff,
+    inset 4px 4px 8px rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+.extruded-clay:active {
+  box-shadow:
+    inset 4px 4px 8px rgba(0, 0, 0, 0.1),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+  transform: scale(0.98);
+}
+
+/* ─── Active nav item ─── */
+.clay-nav-active {
+  background: #ffffff;
+  color: var(--color-primary);
+  font-weight: 700;
+  border-radius: var(--radius-button, 16px);
+  box-shadow:
+    4px 4px 10px rgba(107, 56, 212, 0.1),
+    -4px -4px 10px rgba(255, 255, 255, 1),
+    inset 0 2px 4px rgba(255, 255, 255, 1);
+}
+
+.dark .clay-nav-active {
+  background: #26282b;
+  box-shadow:
+    4px 4px 10px rgba(0, 0, 0, 0.3),
+    -4px -4px 10px rgba(255, 255, 255, 0.03),
+    inset 0 2px 4px rgba(255, 255, 255, 0.02);
+}
+
+/* ─── Glass bar (frosted top nav / header) ─── */
+.glass-bar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-bar {
+  background: rgba(18, 20, 22, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Glass clay card (frosted glass + neumorphism) ─── */
+.glass-clay-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-card, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 20px 40px rgba(99, 102, 241, 0.12),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.85),
+    inset -3px -3px 6px rgba(165, 180, 252, 0.12);
+}
+
+.dark .glass-clay-card {
+  background: rgba(28, 30, 32, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.02),
+    inset -3px -3px 6px rgba(99, 102, 241, 0.06);
+}
+
+/* ─── Inflated clay card ─── */
+.clay-card-inflated {
+  background: #ffffff;
+  border-radius: var(--radius-card, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    15px 15px 30px rgba(165, 180, 252, 0.2),
+    -15px -15px 30px rgba(255, 255, 255, 0.9),
+    inset 1px 1px 2px rgba(255, 255, 255, 1);
+}
+
+.dark .clay-card-inflated {
+  background: #1c1e20;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow:
+    15px 15px 30px rgba(0, 0, 0, 0.3),
+    -15px -15px 30px rgba(99, 102, 241, 0.03);
+}
+
+/* ─── Clay recessed ─── */
+.clay-recessed {
+  background: #f8faff;
+  border-radius: var(--radius-button, 16px);
+  border: 1px solid rgba(165, 180, 252, 0.1);
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.05),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+}
+
+.dark .clay-recessed {
+  background: #181a1c;
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+}
+
+/* ─── Shadow utilities ─── */
+.shadow-clay-card {
+  box-shadow:
+    0 20px 40px rgba(99, 102, 241, 0.12),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.8),
+    inset -3px -3px 6px rgba(165, 180, 252, 0.1);
+}
+
+.dark .shadow-clay-card {
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.02),
+    inset -3px -3px 6px rgba(99, 102, 241, 0.06);
+}
+
+.shadow-clay-inset {
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.06),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+}
+
+.dark .shadow-clay-inset {
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.3),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.03);
+}
+
+/* ─── Extruded button ─── */
+.clay-extruded-btn {
+  border-radius: var(--radius-button, 16px);
+  box-shadow:
+    4px 4px 10px rgba(99, 102, 241, 0.2),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.3);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.clay-extruded-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    6px 6px 15px rgba(99, 102, 241, 0.25),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.dark .clay-extruded-btn {
+  box-shadow:
+    4px 4px 10px rgba(0, 0, 0, 0.3),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.04);
+}
+.dark .clay-extruded-btn:hover {
+  box-shadow:
+    6px 6px 15px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(99, 102, 241, 0.12);
+}
+
+/* ─── Table header with clay tint ─── */
+.table-clay-header {
+  background: rgba(240, 244, 255, 0.4);
+  box-shadow: inset 0 -2px 0 rgba(165, 180, 252, 0.1);
+}
+
+.dark .table-clay-header {
+  background: rgba(38, 40, 43, 0.6);
+  box-shadow: inset 0 -2px 0 rgba(99, 102, 241, 0.08);
+}
+
+/* ─── Chart animations ─── */
+.chart-line-draw {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: chart-draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.chart-bar-rise {
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation: chart-bar-rise 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ─── Staggered entry animation ─── */
+.stagger-entry,
+.staggered-entry {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: stitch-fade-in-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.dark .stagger-entry,
+.dark .staggered-entry {
+  opacity: 0;
+}
+
+/* ─── Floating animation ─── */
+.float-animation {
+  animation: stitch-float 8s ease-in-out infinite;
+}
+
+/* ─── Loading skeleton ─── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-container-low) 25%,
+    var(--color-surface-container) 50%,
+    var(--color-surface-container-low) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-button, 16px);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7c4d7;
+  border-radius: 10px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #464554;
+}
+
+/* -----------------------------------------------------------------------------
+   KEYFRAMES
+   ----------------------------------------------------------------------------- */
+@keyframes chart-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes chart-bar-rise {
+  to { transform: scaleY(1); }
+}
+
+@keyframes stitch-fade-in-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stitch-float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

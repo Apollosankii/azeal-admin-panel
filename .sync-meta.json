@@ -1,0 +1,11 @@
+{
+  "sourceRepository": "https://github.com/Apollosankii/Azeal",
+  "syncedAt": "2026-07-05T07:21:09.524Z",
+  "paths": [
+    "apps/admin",
+    "packages/core",
+    "packages/hooks",
+    "pnpm-lock.yaml",
+    "firebase.json"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@ride-hailing/core": ["../../packages/core/src/index.ts"],
+      "@ride-hailing/core/*": ["../../packages/core/src/*"],
+      "@ride-hailing/hooks": ["../../packages/hooks/src/index.ts"],
+      "@ride-hailing/hooks/*": ["../../packages/hooks/src/*"]
+    }
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 24" fill="none">
+  <path d="M7.5 0.8C10.8 0.8 13.2 2.8 13.4 5.8L13.8 21.5C13.9 23.2 12.4 23.8 7.5 23.8C2.6 23.8 1.1 23.2 1.2 21.5L1.6 5.8C1.8 2.8 4.2 0.8 7.5 0.8Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.7"/>
+  <path d="M7.5 1.4C10.4 1.4 12.4 3.2 12.6 5.9L12.9 21.2C13 22.6 11.8 23.2 7.5 23.2C3.2 23.2 2 22.6 2.1 21.2L2.4 5.9C2.6 3.2 4.6 1.4 7.5 1.4Z" stroke="#E8ECF2" stroke-width="0.35"/>
+  <rect x="3.2" y="3.2" width="8.6" height="3.2" rx="0.7" fill="#3A4250"/>
+  <rect x="2.8" y="6.4" width="9.4" height="1.1" fill="#3A4250"/>
+  <rect x="2.8" y="7.5" width="9.4" height="6.8" rx="1" fill="#3A4250"/>
+  <rect x="3.5" y="15.2" width="8.2" height="2.4" rx="0.6" fill="#3A4250"/>
+  <rect x="1.7" y="9.5" width="0.65" height="5.5" rx="0.25" fill="#E8B84A"/>
+  <rect x="12.65" y="9.5" width="0.65" height="5.5" rx="0.25" fill="#E8B84A"/>
+  <ellipse cx="4.2" cy="2.1" rx="0.95" ry="0.55" fill="#EEEDEA"/>
+  <ellipse cx="10.8" cy="2.1" rx="0.95" ry="0.55" fill="#EEEDEA"/>
+  <ellipse cx="3.6" cy="22.1" rx="0.75" ry="0.45" fill="#E53E3E"/>
+  <ellipse cx="11.4" cy="22.1" rx="0.75" ry="0.45" fill="#E53E3E"/>
+</svg>
